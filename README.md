@@ -1,71 +1,69 @@
 # Orange AI & GenAI Training — OpenAI Agents SDK Labs
-
-Această colecție de laboratoare a fost realizată în cadrul programului de practică susținut de **Orange România**, prin proiectul **Tap That Job**, la modulul de **Inteligență Artificială Generativă (GenAI)**. Laboratoarele acoperă construirea de agenți AI folosind **OpenAI Agents SDK**, de la un agent simplu cu unelte până la un sistem multi-agent complet, cu guardrails de siguranță, observabilitate și memorie persistentă.
-
-## Structura proiectului
-
+ 
+This collection of labs was completed as part of the internship program supported by **Orange România**, through the **Tap That Job** project, in the **Generative AI (GenAI)** module. The labs cover building AI agents with the **OpenAI Agents SDK**, progressing from a simple single-tool agent to a full multi-agent system with safety guardrails, observability, and persistent memory.
+ 
+## Project structure
+ 
 ```
 labs/
-├── lab1a_primul_agent.ipynb        # Bazele: function_tool, Agent, Runner
-├── lab1b_asistenta_orange.ipynb    # Output structurat (Pydantic), handoffs, orchestrator
-├── lab1b_ex2_chat.py               # Chat CLI cu istoric și handoff bidirecțional
+├── lab1a_primul_agent.ipynb        # Basics: function_tool, Agent, Runner
+├── lab1b_asistenta_orange.ipynb    # Structured output (Pydantic), handoffs, orchestrator
+├── lab1b_ex2_chat.py               # CLI chat with history and bidirectional handoff
 ├── lab2a_guardrails_hooks.ipynb    # Input/output guardrails, RunHooks (audit & logging)
-├── lab2b_multiagent_orange.ipynb   # Sistem multi-agent complet + SQLiteSession (memorie)
-└── run_lab2b.py                    # Versiune script (non-notebook) a Lab 2B
+├── lab2b_multiagent_orange.ipynb   # Full multi-agent system + SQLiteSession (memory)
+└── run_lab2b.py                    # Script version (non-notebook) of Lab 2B
 ```
-
-## Progresia laboratoarelor
-
-1. **Lab 1A** — definirea de unelte cu `@function_tool`, crearea unui `Agent` simplu, rularea cu `Runner.run()`, inspectarea rezultatului și instrucțiuni dinamice per-utilizator.
-2. **Lab 1B** — output structurat cu modele Pydantic, arhitectură multi-agent prin **handoffs** (Triage → specialiști) versus arhitectură **orchestrator** cu `as_tool()`.
-3. **Lab 2A** — mecanisme de siguranță: `@input_guardrail` (filtrare mesaje nepotrivite) și `@output_guardrail` (validare răspunsuri), plus `RunHooks` pentru logging și audit al execuției.
-4. **Lab 2B** — sistemul complet: 3 agenți specialiști (Catalog, Facturare, Suport Tehnic) coordonați de un agent Triage, cu guardrails, hooks extinse și `SQLiteSession` pentru memorie persistentă pe mai multe tururi de conversație.
-
-## Cum rulezi fișierele
-
-### Notebook-urile (`.ipynb`)
-
-Fișierele `.ipynb` sunt **notebook-uri Jupyter**, împărțite în celule de cod și celule explicative (markdown). Fiecare notebook conține deja, în celulele de tip text, pașii și instrucțiunile necesare pentru rulare — nu se rulează din terminal.
-
-Pentru testarea lor ai nevoie de Jupyter instalat local, **sau** poți deschide fișierele direct în **VS Code**, cu extensia **Jupyter** (de la Microsoft) instalată din Marketplace, fără să mai instalezi Jupyter separat.
-
-- În **Jupyter Notebook/JupyterLab**: selectezi o celulă de cod și apeși `Shift + Enter` pentru a o rula și a trece la următoarea.
-- În **VS Code**: apeși pe iconița de **Run** (▷) afișată în stânga fiecărei celule.
-
-Celulele trebuie rulate în ordine (de sus în jos), deoarece cele de mai jos depind de variabilele și configurările definite în celulele anterioare (ex. configurarea `OrangeModelProvider` din prima celulă).
-
-### Scripturile Python (`.py`)
-
-Singurele fișiere care trebuie rulate din **terminal** pentru a observa efectiv funcționarea agenților sunt cele cu extensia `.py`:
-
-**`lab1b_ex2_chat.py`** — chat interactiv în terminal:
+ 
+## Lab progression
+ 
+1. **Lab 1A** — defining tools with `@function_tool`, creating a simple `Agent`, running it with `Runner.run()`, inspecting the result, and per-user dynamic instructions.
+2. **Lab 1B** — structured output with Pydantic models, multi-agent architecture via **handoffs** (Triage → specialists) versus **orchestrator** architecture with `as_tool()`.
+3. **Lab 2A** — safety mechanisms: `@input_guardrail` (filtering inappropriate messages) and `@output_guardrail` (validating responses), plus `RunHooks` for execution logging and auditing.
+4. **Lab 2B** — the complete system: 3 specialist agents (Catalog, Billing, Technical Support) coordinated by a Triage agent, with guardrails, extended hooks, and `SQLiteSession` for persistent memory across multiple conversation turns.
+## How to run the files
+ 
+### Notebooks (`.ipynb`)
+ 
+The `.ipynb` files are **Jupyter notebooks**, split into code cells and explanatory (markdown) cells. Each notebook already includes, in its text cells, the steps and instructions needed to run it — they are not meant to be run from the terminal.
+ 
+To test them you need Jupyter installed locally, **or** you can open the files directly in **VS Code**, with the **Jupyter** extension (by Microsoft) installed from the Marketplace, without installing Jupyter separately.
+ 
+- In **Jupyter Notebook/JupyterLab**: select a code cell and press `Shift + Enter` to run it and move to the next one.
+- In **VS Code**: click the **Run** icon (▷) shown to the left of each cell.
+Cells should be run in order (top to bottom), since later cells depend on variables and configuration defined in earlier ones (e.g. the `OrangeModelProvider` setup in the first cell).
+ 
+### Python scripts (`.py`)
+ 
+The only files that need to be run from the **terminal** to actually observe the AI agents working are the ones with the `.py` extension:
+ 
+**`lab1b_ex2_chat.py`** — interactive terminal chat:
 ```bash
 python lab1b_ex2_chat.py
 ```
-Scrii mesaje, agentul răspunde, tastezi `quit` pentru a ieși.
-
-**`run_lab2b.py`** — versiunea script a sistemului multi-agent din Lab 2B, rulează automat 3 tururi de conversație demo:
+Type messages, the agent replies, type `quit` to exit.
+ 
+**`run_lab2b.py`** — script version of the multi-agent system from Lab 2B, automatically runs 3 demo conversation turns:
 ```bash
 python run_lab2b.py
 ```
-Acest script creează local un fișier `orange_lab2b.db` (bază de date SQLite) pentru memoria conversației — se regenerează automat la fiecare rulare, nu trebuie păstrat manual.
-
-## Instalarea dependențelor
-
-Indiferent de metoda aleasă (Jupyter sau VS Code), pentru rularea codului din laboratoare e nevoie de:
-
+This script creates a local `orange_lab2b.db` file (SQLite database) for conversation memory — it is regenerated automatically on each run and doesn't need to be kept manually.
+ 
+## Installing dependencies
+ 
+Regardless of the method you choose (Jupyter or VS Code), running the lab code requires:
+ 
 ```bash
 pip install openai-agents pydantic python-dotenv
 ```
-
-## Configurare
-
-Toate laboratoarele folosesc un proxy custom Orange (`OrangeModelProvider`) pentru a comunica cu modelul, prin variabila de mediu `ORANGE_API_KEY`. Poți seta cheia fie direct în mediul de sistem, fie într-un fișier `.env` în folderul `labs/`:
-
+ 
+## Configuration
+ 
+All labs use a custom Orange proxy (`OrangeModelProvider`) to communicate with the model, via the `ORANGE_API_KEY` environment variable. You can set the key either directly in your system environment, or in a `.env` file in the `labs/` folder:
+ 
 ```
-ORANGE_API_KEY=<cheia-primita-de-la-trainer>
+ORANGE_API_KEY=<key-provided-by-the-trainer>
 ```
-
+ 
 ---
-
-## **Notă:** În momentul de față, agenții din aceste laboratoare **nu mai funcționează**, deoarece cheia `ORANGE_API_KEY` oferită de trainer pentru accesarea proxy-ului Orange LLM a expirat. Codul rămâne funcțional din punct de vedere structural (poate fi citit, revizuit și reutilizat ca referință), dar necesită o cheie API validă pentru a putea fi rulat efectiv.
+ 
+## **Note:** At the moment, the agents in these labs **no longer work**, since the `ORANGE_API_KEY` provided by the trainer for accessing the Orange LLM proxy has expired. The code remains structurally functional (it can be read, reviewed, and reused as reference), but requires a valid API key to actually be run.
